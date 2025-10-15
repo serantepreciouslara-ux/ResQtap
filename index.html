@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLSU Emergency Response</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main App Container -->
+    <div id="app-container" class="app-container">
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <header class="app-header">
+                <div class="clsu-logo">
+                    <div class="logo-circle">
+                        <span class="logo-text">CLSU</span>
+                    </div>
+                </div>
+                <h1>CLSU Emergency App</h1>
+                <p class="university-name">Central Luzon State University</p>
+            </header>
+
+            <main class="home-content">
+                <div class="emergency-heading">
+                    <h2>Emergency Response</h2>
+                    <p class="instruction-text">Press the SOS button in case of emergency. Your location will be sent to CLSU Security immediately.</p>
+                </div>
+                
+                <div class="emergency-section">
+                    <button id="sos-button" class="sos-button">
+                        <span class="sos-text">SOS</span>
+                        <span class="sos-subtitle">Emergency</span>
+                    </button>
+                    
+                    <div class="campus-security-card">
+                        <div class="security-icon">🛡️</div>
+                        <div class="security-info">
+                            <h3>Campus Security</h3>
+                            <p>24/7 Emergency Response</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Map Screen -->
+        <div id="map-screen" class="screen">
+            <header class="screen-header">
+                <h2>Campus Location &amp; Map</h2>
+            </header>
+
+            <main class="map-content">
+                <div class="location-info">
+                    <div class="campus-details">
+                        <h3>CLSU Campus Location</h3>
+                        <p><strong>Coordinates:</strong> 15.7352°N, 120.93776°E</p>
+                        <p><strong>Address:</strong> Science City of Muñoz, Nueva Ecija, Philippines</p>
+                        <p><strong>Nearest Landmark:</strong> Lingap Kalikasan Park</p>
+                    </div>
+                    
+                    <div class="location-status">
+                        <div class="status-indicator status--success">
+                            <span class="status-icon">✓</span>
+                            <span>Location Sharing Active</span>
+                        </div>
+                        <p class="timestamp" id="map-timestamp">Last updated: Not available</p>
+                    </div>
+                </div>
+
+                <!-- Map Confirmation Overlay -->
+                <div id="map-confirmation-overlay" class="map-confirmation-overlay" style="display: none;">
+                    <div class="confirmation-message">
+                        <span class="confirmation-icon">✓</span>
+                        <span class="confirmation-text">Alert Received - Security staff has been notified of your emergency</span>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <div id="campus-map" class="campus-map">
+                        <div class="map-loading" id="map-loading">
+                            <div class="loading-spinner"></div>
+                            <p>Loading interactive campus map...</p>
+                        </div>
+                        <div class="map-placeholder" id="map-placeholder" style="display: none;">
+                            <!-- Realistic Map Background -->
+                            <div class="map-background">
+                                <div class="map-grid"></div>
+                                <div class="map-roads">
+                                    <div class="road road-main"></div>
+                                    <div class="road road-secondary"></div>
+                                    <div class="road road-tertiary"></div>
+                                    <div class="road road-entrance"></div>
+                                </div>
+                                
+                                <!-- Campus Features -->
+                                <div class="campus-oval" title="CLSU Oval - Sports & Athletics"></div>
+                                <div class="campus-parking" title="Student Parking Area"></div>
+                                <div class="campus-garden" title="Lingap Kalikasan Park"></div>
+                                
+                                <div class="map-buildings">
+                                    <!-- Administrative & Academic Buildings -->
+                                    <div class="building building-admin" title="Administration Building"></div>
+                                    <div class="building building-academic1" title="College of Engineering"></div>
+                                    <div class="building building-academic2" title="College of Agriculture"></div>
+                                    <div class="building building-library" title="CLSU Library"></div>
+                                    
+                                    <!-- Dormitories -->
+                                    <div class="building building-dorm1" title="Male Dormitory"></div>
+                                    <div class="building building-dorm2" title="Female Dormitory"></div>
+                                    
+                                    <!-- Special Buildings -->
+                                    <div class="building building-reimers" title="Reimer's Hall"></div>
+                                    <div class="building building-student-center" title="Student Activity Center"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="map-controls">
+                                <div class="map-view-toggle">
+                                    <button class="view-toggle active" id="street-view">Street</button>
+                                    <button class="view-toggle" id="satellite-view">Satellite</button>
+                                </div>
+                                <button class="map-control" id="zoom-in">+</button>
+                                <button class="map-control" id="zoom-out">−</button>
+                            </div>
+                            <div class="map-marker main-marker">
+                                <span class="marker-icon">📍</span>
+                                <span class="marker-label">CLSU Campus<br><small>15.7352°N, 120.93776°E</small></span>
+                            </div>
+                            <div class="campus-landmark" data-landmark="park">
+                                <span class="landmark-icon">🌳</span>
+                                <span class="landmark-label">Lingap Kalikasan Park</span>
+                            </div>
+                            <div class="campus-landmark" data-landmark="hall">
+                                <span class="landmark-icon">🏛️</span>
+                                <span class="landmark-label">Reimer's Hall</span>
+                            </div>
+                            <div class="campus-landmark" data-landmark="oval">
+                                <span class="landmark-icon">🏃</span>
+                                <span class="landmark-label">CLSU Oval</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="map-actions">
+                    <button id="send-another-alert" class="btn btn--primary">
+                        <span class="btn-icon">🚨</span>
+                        Send Another Alert
+                    </button>
+                    <button id="refresh-location" class="btn btn--secondary">
+                        <span class="btn-icon">🔄</span>
+                        Refresh Location
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Emergency Location Shared Screen -->
+        <div id="location-shared-screen" class="screen">
+            <header class="screen-header">
+                <h2>Emergency Location Shared</h2>
+            </header>
+
+            <main class="location-shared-content">
+                <div class="location-processing">
+                    <div class="location-icon-container">
+                        <div class="location-pulse-ring"></div>
+                        <div class="location-pulse-ring delay-1"></div>
+                        <div class="location-pulse-ring delay-2"></div>
+                        <div class="location-icon">📍</div>
+                    </div>
+                    <h3>Processing location...</h3>
+                    <div class="progress-container">
+                        <div class="progress-bar-location">
+                            <div class="progress-fill-location"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Alert Popup -->
+                <div class="emergency-alert-popup" id="emergency-alert-popup">
+                    <div class="alert-popup-header">
+                        <span class="alert-icon">🚨</span>
+                        EMERGENCY ALERT
+                    </div>
+                    <div class="alert-popup-content">
+                        <div class="alert-location">
+                            <strong>SU Administration Building</strong>
+                        </div>
+                        <div class="alert-address">
+                            Science City of Muñoz, Nueva Ecija
+                        </div>
+                        <div class="alert-id">
+                            Alert ID: CLSU-333596-313
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Background -->
+                <div class="map-container-bg">
+                    <div class="campus-map-bg">
+                        <div class="map-background">
+                            <div class="map-grid"></div>
+                            <div class="map-roads">
+                                <div class="road road-main"></div>
+                                <div class="road road-secondary"></div>
+                                <div class="road road-tertiary"></div>
+                                <div class="road road-entrance"></div>
+                            </div>
+                            
+                            <!-- Campus Features -->
+                            <div class="campus-oval" title="CLSU Oval - Sports &amp; Athletics"></div>
+                            <div class="campus-parking" title="Student Parking Area"></div>
+                            <div class="campus-garden" title="Lingap Kalikasan Park"></div>
+                            
+                            <div class="map-buildings">
+                                <!-- Administrative &amp; Academic Buildings -->
+                                <div class="building building-admin" title="Administration Building"></div>
+                                <div class="building building-academic1" title="College of Engineering"></div>
+                                <div class="building building-academic2" title="College of Agriculture"></div>
+                                <div class="building building-library" title="CLSU Library"></div>
+                                
+                                <!-- Dormitories -->
+                                <div class="building building-dorm1" title="Male Dormitory"></div>
+                                <div class="building building-dorm2" title="Female Dormitory"></div>
+                                
+                                <!-- Special Buildings -->
+                                <div class="building building-reimers" title="Reimer's Hall"></div>
+                                <div class="building building-student-center" title="Student Activity Center"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="map-marker main-marker">
+                            <span class="marker-icon">📍</span>
+                            <span class="marker-label">CLSU Campus<br><small>15.7352°N, 120.93776°E</small></span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Success Confirmation Screen -->
+        <div id="success-confirmation-screen" class="screen">
+            <main class="success-confirmation-content">
+                <div class="success-checkmark-container">
+                    <div class="success-checkmark-large">
+                        <span class="checkmark-icon-large">✓</span>
+                    </div>
+                </div>
+
+                <div class="success-message-container">
+                    <h2 class="success-title">Emergency Alert Sent Successfully!</h2>
+                    <p class="success-subtitle">CLSU Security has been notified and will respond shortly.</p>
+                </div>
+
+                <div class="alert-details-success">
+                    <h3>Alert Details</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Timestamp:</span>
+                        <span class="detail-value" id="success-timestamp">Sep 25, 2025, 12:08:53 PM</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Alert Type:</span>
+                        <span class="detail-value">Emergency SOS</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Location:</span>
+                        <span class="detail-value">CLSU Administration Building</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Status:</span>
+                        <span class="detail-value status-delivered">Delivered</span>
+                    </div>
+                </div>
+
+                <div class="success-actions">
+                    <button id="go-back-home-success" class="btn btn--secondary btn--full-width">
+                        <span class="btn-icon">🏠</span>
+                        Go Back Home
+                    </button>
+                    <button id="call-security-success" class="btn btn--primary btn--full-width">
+                        <span class="btn-icon">📞</span>
+                        Call Security Directly
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Final Map View Screen -->
+        <div id="final-map-screen" class="screen">
+            <main class="final-map-content">
+                <div class="final-map-confirmation">
+                    <p class="map-confirmation-text">Your location has been sent to CLSU Security Office</p>
+                </div>
+
+                <div class="final-location-details">
+                    <div class="location-detail-item">
+                        <strong>Detected Location:</strong> CLSU Administration Building
+                    </div>
+                    <div class="location-detail-item">
+                        <strong>Description:</strong> Main administrative offices
+                    </div>
+                    <div class="location-detail-item">
+                        <strong>Address:</strong> Science City of Muñoz, Nueva Ecija, Philippines
+                    </div>
+                    <div class="location-detail-item">
+                        <strong>Coordinates:</strong> 15.7350°N, 120.93800°E
+                    </div>
+                    <div class="location-detail-item">
+                        <strong>Alert Sent:</strong> <span id="final-timestamp">Sep 25, 2025, 12:08:53 PM</span>
+                    </div>
+                    <div class="location-detail-item">
+                        <strong>Alert ID:</strong> CLSU-333596-313
+                    </div>
+                </div>
+
+                <div class="final-map-container">
+                    <div class="campus-map-final">
+                        <div class="map-background">
+                            <div class="map-grid"></div>
+                            <div class="map-roads">
+                                <div class="road road-main"></div>
+                                <div class="road road-secondary"></div>
+                                <div class="road road-tertiary"></div>
+                                <div class="road road-entrance"></div>
+                            </div>
+                            
+                            <!-- Campus Features -->
+                            <div class="campus-oval" title="CLSU Oval - Sports &amp; Athletics"></div>
+                            <div class="campus-parking" title="Student Parking Area"></div>
+                            <div class="campus-garden" title="Lingap Kalikasan Park"></div>
+                            
+                            <div class="map-buildings">
+                                <div class="building building-admin" title="Administration Building"></div>
+                                <div class="building building-academic1" title="College of Engineering"></div>
+                                <div class="building building-academic2" title="College of Agriculture"></div>
+                                <div class="building building-library" title="CLSU Library"></div>
+                                <div class="building building-dorm1" title="Male Dormitory"></div>
+                                <div class="building building-dorm2" title="Female Dormitory"></div>
+                                <div class="building building-reimers" title="Reimer's Hall"></div>
+                                <div class="building building-student-center" title="Student Activity Center"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="map-marker main-marker">
+                            <span class="marker-icon">📍</span>
+                            <span class="marker-label">CLSU Campus<br><small>15.7352°N, 120.93776°E</small></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="final-map-actions">
+                    <button id="send-another-alert-final" class="btn btn-red btn--full-width">
+                        <span class="btn-icon">🚨</span>
+                        Send Another Alert
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Alert Confirmation Screen -->
+        <div id="confirmation-screen" class="screen">
+            <header class="screen-header">
+                <h2>Alert Sent Successfully</h2>
+            </header>
+
+            <main class="confirmation-content">
+                <div class="success-indicator">
+                    <div class="success-checkmark">
+                        <span class="checkmark-icon">✓</span>
+                    </div>
+                    <h3>Emergency Alert Sent Successfully</h3>
+                    <p class="success-message">Help is on the way. Emergency services have been notified of your location.</p>
+                </div>
+
+                <div class="alert-details">
+                    <h4>Alert Details</h4>
+                    <div class="detail-item">
+                        <span class="detail-label">Sent at:</span>
+                        <span class="detail-value" id="alert-timestamp">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Location:</span>
+                        <span class="detail-value">Central Luzon State University Campus<br><small>15.7352°N, 120.93776°E<br>Science City of Muñoz, Nueva Ecija, Philippines</small></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Contacts Notified:</span>
+                        <span class="detail-value">University Security, CLSU Infirmary</span>
+                    </div>
+                </div>
+
+                <div class="reassurance-message">
+                    <p><strong>Stay calm and remain in your current location.</strong></p>
+                    <p>Emergency responders are being dispatched to your location. If this is a medical emergency, basic first aid information is available in the contacts section.</p>
+                </div>
+
+                <div class="confirmation-actions">
+                    <button id="call-security-direct" class="btn btn--primary btn--full-width">
+                        <span class="btn-icon">📞</span>
+                        Call Security Directly
+                    </button>
+                    <button id="go-back-home" class="btn btn--secondary btn--full-width">
+                        <span class="btn-icon">🏠</span>
+                        Go Back Home
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- History Screen -->
+        <div id="history-screen" class="screen">
+            <header class="screen-header">
+                <h2>Alert History</h2>
+            </header>
+
+            <main class="history-content">
+                <div class="history-controls" style="margin-bottom: var(--space-20);">
+                    <button id="clear-all-history" class="btn btn--secondary btn--full-width">
+                        <span class="btn-icon">🗑️</span>
+                        Clear All History
+                    </button>
+                </div>
+
+                <div class="history-list" id="history-list">
+                    <!-- History items will be populated by JavaScript -->
+                </div>
+
+                <div class="empty-history" id="empty-history" style="display: none;">
+                    <div class="empty-icon">📱</div>
+                    <h3>No Emergency Alerts</h3>
+                    <p>You haven't sent any emergency alerts yet. When you use the SOS button, your alerts will appear here.</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- Emergency Contacts Screen -->
+        <div id="contacts-screen" class="screen">
+            <header class="screen-header">
+                <h2>Emergency Contacts</h2>
+            </header>
+
+            <main class="contacts-content">
+                <div class="contact-group">
+                    <h3 class="group-title">Campus Services</h3>
+                    <div class="contact-item">
+                        <div class="contact-info">
+                            <h4>CLSU Infirmary</h4>
+                            <p class="contact-description">Campus medical emergencies and health issues</p>
+                            <span class="contact-number">09535093328</span>
+                        </div>
+                        <button class="contact-call-btn" data-number="09535093328" data-name="CLSU Infirmary">
+                            <span class="call-icon">📞</span>
+                        </button>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-info">
+                            <h4>University Security Force</h4>
+                            <p class="contact-description">Campus security incidents and emergencies</p>
+                            <span class="contact-number">09157115658</span>
+                        </div>
+                        <button class="contact-call-btn" data-number="09157115658" data-name="University Security Force">
+                            <span class="call-icon">📞</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="contact-group">
+                    <h3 class="group-title">Local Authorities</h3>
+                    <div class="contact-item">
+                        <div class="contact-info">
+                            <h4>PNP Muñoz</h4>
+                            <p class="contact-description">Local police for serious emergencies</p>
+                            <span class="contact-number">09155991224</span>
+                        </div>
+                        <button class="contact-call-btn" data-number="09155991224" data-name="PNP Muñoz">
+                            <span class="call-icon">📞</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="contact-group">
+                    <h3 class="group-title">Emergency Services</h3>
+                    <div class="contact-item">
+                        <div class="contact-info">
+                            <h4>Emergency Services</h4>
+                            <p class="contact-description">National emergency hotline</p>
+                            <span class="contact-number">911</span>
+                        </div>
+                        <button class="contact-call-btn" data-number="911" data-name="Emergency Services">
+                            <span class="call-icon">📞</span>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+
+
+        <!-- Bottom Navigation with Final Map View Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-screen="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" data-screen="final-map" id="final-map-nav">
+                <span class="nav-icon">📍</span>
+                <span class="nav-label">Map</span>
+            </button>
+            <button class="nav-item" data-screen="contacts">
+                <span class="nav-icon">📞</span>
+                <span class="nav-label">Contacts</span>
+            </button>
+            <button class="nav-item" data-screen="history">
+                <span class="nav-icon">🕒</span>
+                <span class="nav-label">History</span>
+            </button>
+        </nav>
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-screen="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" data-screen="map">
+                <span class="nav-icon">📍</span>
+                <span class="nav-label">Map</span>
+            </button>
+            <button class="nav-item" data-screen="contacts">
+                <span class="nav-icon">📞</span>
+                <span class="nav-label">Contacts</span>
+            </button>
+            <button class="nav-item" data-screen="history">
+                <span class="nav-icon">🕒</span>
+                <span class="nav-label">History</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modal for Call Simulation -->
+    <div id="call-modal" class="modal">
+        <div class="modal-content">
+            <div class="call-interface">
+                <div class="call-header">
+                    <div class="call-status-indicator">
+                        <span class="status-dot"></span>
+                        <span id="call-status-text">Calling...</span>
+                    </div>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="call-info">
+                    <div class="call-avatar">
+                        <div class="avatar-ring"></div>
+                        <span class="avatar-icon">📞</span>
+                    </div>
+                    <h4 id="call-contact-name">-</h4>
+                    <p id="call-contact-number">-</p>
+                    <div class="call-duration">
+                        <span id="call-timer">00:00</span>
+                    </div>
+                </div>
+                <div class="call-controls">
+                    <button id="end-call" class="call-btn call-btn--end">
+                        <span class="call-btn-icon">📞</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Alert Sending -->
+    <div id="alert-modal" class="modal">
+        <div class="modal-content">
+            <div class="alert-sending">
+                <div class="sending-animation">
+                    <div class="pulse-circle"></div>
+                    <div class="sos-icon">🚨</div>
+                </div>
+                <h3>Sending Emergency Alert...</h3>
+                <p>Please wait while we notify emergency contacts</p>
+                <div class="sending-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
